@@ -6,11 +6,25 @@
   <title>{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}</title>
   <meta name="description" content="{% if page.description %}{{ page.description | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
 
+  <link rel="canonical" href="{{ site.url }}/">
+
+  <!-- Link-preview card (LinkedIn, Slack, iMessage, X, ...) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ site.url }}/">
+  <meta property="og:title" content="{{ site.title }}">
+  <meta property="og:description" content="{{ site.description }}">
+  <meta property="og:image" content="{{ site.url }}/assets/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kevin Ryan, Director of Data, on a starry background">
+  <meta name="twitter:card" content="summary_large_image">
+
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <link rel="shortcut icon" type="image/png" href="{{ '/assets/favicon.png' }}" >
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.9.0/css/all.min.css" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/css/button.css' | prepend: site.baseurl }}">
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | prepend: site.baseurl }}">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | prepend: site.baseurl }}">
 
   <script>
   $(document).ready(function(){
@@ -34,32 +48,12 @@
       }
     );
 
-    $("#agoogle").hover(function(){
-      $("p.pgoogle").css("display", "inline");
+    $("#ahobbies").hover(function(){
+      $("p.phobbies").css("display", "inline");
       $("p.pholder").css("display", "none");
       },
       function(){
-      $("p.pgoogle").css("display", "none");
-      $("p.pholder").css("display", "inline");
-      }
-    );
-
-    $("#amelon").hover(function(){
-      $("p.pmelon").css("display", "inline");
-      $("p.pholder").css("display", "none");
-      },
-      function(){
-      $("p.pmelon").css("display", "none");
-      $("p.pholder").css("display", "inline");
-      }
-    );
-
-    $("#aquantshift").hover(function(){
-      $("p.pquantshift").css("display", "inline");
-      $("p.pholder").css("display", "none");
-      },
-      function(){
-      $("p.pquantshift").css("display", "none");
+      $("p.phobbies").css("display", "none");
       $("p.pholder").css("display", "inline");
       }
     );

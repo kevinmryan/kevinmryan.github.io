@@ -1,10 +1,13 @@
 # Site settings
-title: Dr. Ryan
-description: Dr. Ryan
+title: Kevin Ryan, PhD
+description: Director of Data at Scopely. Machine learning, analytics, and a lifelong habit of building things for fun.
+url: https://www.kevinryan.phd
 
 # User settings
 username: Kevin Ryan
-user_description: I'm the Director of Data Analytics and Data Science at Scopely with <b>15 years</b> experience applying machine learning and optimization methods to a wide range of applications, solving complex problems through data-driven decision-making. 
+user_description: I'm the Director of Data Analytics and Data Science at Scopely with <b>CAREER_YEARS years</b> experience applying machine learning and optimization methods to a wide range of applications, solving complex problems through data-driven decision-making. 
 user_title: Director of Data
 email: kevin.ryan7@gmail.com
+# Years of experience in the bio are counted from this year (updates on each rebuild)
+career_start_year: 2009
 exclude: ['package.json', 'src' , 'node_modules']

@@ -4,19 +4,19 @@
   {% include head.html %}
   <body>
       {% include header.html %}
-      <section id="about">
+      <section class="about" id="career">
         {% include work.html %}
       <hr>
       </section>
-      <section id="about">
-        {% include play.html %}
-      <hr>
-      </section>
-      <section id="about">
+      <section class="about" id="expertise">
         {% include skills.html %}
       <hr>
       </section>
-       <section id="about">
+      <section class="about" id="projects">
+        {% include play.html %}
+      <hr>
+      </section>
+       <section class="about" id="education">
         {% include pubs.html %}
       </section>
         {{ content }}

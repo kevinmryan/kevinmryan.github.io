@@ -1,0 +1,75 @@
+# Hobby projects shown in the "My Hobbies" home-screen section (_includes/play.html).
+#
+# To add a project, copy an entry and edit it:
+#   status:  now  -> sits in the dock with a green dot
+#            past -> sits on the home screen (list newest first)
+#   when:    optional; shown under the name in the detail panel. Past projects use a
+#            year range. Current projects leave it out (no start dates on purpose).
+#   short:   tiny label under the icon (dock uses `label`, home screen uses `short`)
+#   icon:    path to the icon image
+#   fit:     full  -> the image is already an app icon and fills the tile
+#            inset -> the image sits inside a colored tile (set `bg`)
+#   logo:    optional; a full logo shown at the top of the detail card instead of the icon
+#   url / cta: optional link button in the detail panel
+#   brand:   the button's hover fill color (text and border stay the site's #333)
+
+- key: boxly
+  name: Boxly Games
+  label: Boxly
+  status: now
+  blurb: I make free, bite-sized browser games. No downloads, no sign-ups, just something fun for a coffee break.
+  url: https://boxly.games
+  cta: Play a game
+  icon: /assets/img/projects/boxly.png
+  brand: "#F7C61A"        # Boxly yellow
+  fit: full
+
+- key: goodegg
+  name: Good Egg
+  label: Good Egg
+  status: now
+  blurb: My one-person keycap studio. Every set is its own little world, and I'm a sucker for a good beige set.
+  url: https://goodegg.design
+  cta: See the keycaps
+  icon: /assets/img/projects/goodegg.png
+  brand: "#E3D3BC"        # Good Egg tan
+  fit: full
+
+- key: einstein
+  name: Einstein Hunt
+  label: Einstein
+  status: now
+  blurb: "A math rabbit hole: hunting for “einstein” tiles, single shapes that cover the plane but never repeat. Still digging."
+  url: https://leftnull.space
+  cta: Take a peek
+  icon: /assets/img/projects/einstein.svg
+  brand: "#C5B4F0"        # hat-tile lavender (lighter so dark text stays readable)
+  fit: inset
+  bg: "#ece6fb"
+
+- key: quantshift
+  name: QuantShift
+  status: past
+  when: 2018 – 2020 · co-founder
+  short: 2018–20
+  blurb: ML-powered trading analytics for day traders. A little ahead of its time, before LLMs made this stuff cool.
+  url: https://quantshift.info
+  cta: Visit QuantShift
+  icon: /assets/img/pwaicon.svg
+  brand: "#AD974F"        # QuantShift gold
+  fit: full
+  bg: "#231f20"
+
+- key: melon
+  name: Melon Studios
+  status: past
+  when: 2012 – 2023
+  short: 2012–23
+  blurb: Eleven years of mobile games for Android and iOS, played by over 1.5 million people around the world.
+  url: https://www.themelonstudios.com
+  cta: Visit the studio
+  icon: /assets/img/projects/melon.png
+  brand: "#26BD7B"        # melon green
+  logo: /assets/img/melonheaderimage.png
+  fit: inset
+  bg: "#dcf5ea"
