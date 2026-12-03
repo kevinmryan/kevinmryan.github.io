@@ -15,7 +15,7 @@
       {% for p in past_projects %}
       <button type="button" class="hobbies-app" data-key="{{ p.key }}" aria-controls="hobby-{{ p.key }}" aria-pressed="false">
         <span class="hobbies-ico hobbies-ico--{{ p.fit }}"{% if p.bg %} style="background:{{ p.bg }}"{% endif %}><img src="{{ p.icon | prepend: site.baseurl }}" alt=""></span>
-        <span class="hobbies-name">{{ p.name }}</span>
+        <span class="hobbies-name">{{ p.label | default: p.name }}</span>
         <span class="hobbies-yr">{{ p.short }}</span>
       </button>
       {% endfor %}
@@ -42,6 +42,6 @@
       {% if p.url %}<a class="hobbies-btn" href="{{ p.url }}"{% if p.brand %} style="--brand:{{ p.brand }}"{% endif %} target="_blank" rel="noopener">{{ p.cta | default: "Visit" }}</a>{% endif %}
     </div>
     {% endfor %}
-    <div class="hobbies-hint">Tap an app to open it up.</div>
+    <div class="hobbies-hint">Pick an app to open it up.</div>
   </div>
 </div>

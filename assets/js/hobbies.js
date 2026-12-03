@@ -13,7 +13,6 @@
   if (clock) { tick(); setInterval(tick, 15000); }
   var apps = root.querySelectorAll('.hobbies-app');
   var cards = root.querySelectorAll('.hobbies-detail');
-  var details = root.querySelector('.hobbies-details');
 
   function show(key) {
     apps.forEach(function (a) { a.setAttribute('aria-pressed', a.dataset.key === key); });
@@ -23,10 +22,11 @@
   apps.forEach(function (a) {
     a.addEventListener('click', function () {
       show(a.dataset.key);
-      // On phones the card is below the screen; bring it into view.
-      var r = details.getBoundingClientRect();
-      if (r.top > window.innerHeight - 120 || r.bottom < 0) {
-        details.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      // On phones the card is below the phone; make sure all of it is in view.
+      var card = root.querySelector('.hobbies-detail.is-active');
+      var r = card.getBoundingClientRect();
+      if (r.bottom > window.innerHeight || r.top < 0) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
     });
   });

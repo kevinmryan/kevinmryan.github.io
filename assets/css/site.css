@@ -16,6 +16,13 @@
 }
 /* Wordmark logos (e.g. Phaser) get extra width so the text stays readable */
 .tech-icons img.tech-icon--wide { width: 100px; }
+/* Tablets (768-900px): the three cards sit in one non-wrapping row, so shrink
+   the logos to keep the page from scrolling sideways */
+@media (min-width: 768px) and (max-width: 900px) {
+  .tech-icons { gap: 8px; }
+  .tech-icons img { width: 44px; height: 44px; }
+  .tech-icons img.tech-icon--wide { width: 76px; }
+}
 
 /* ---------- My Hobbies: "home screen" ----------
    Projects live in _data/projects.yml. Past projects sit on the home screen,
@@ -66,7 +73,7 @@
   font-size: 11px;
   letter-spacing: .16em;
   text-transform: uppercase;
-  color: #13945f;
+  color: #0f7a4f;
   text-align: center;
   margin: 0 0 6px;
 }
@@ -111,7 +118,7 @@
   border: 2.5px solid #fff;
 }
 .hobbies-name { font-size: 13px; color: #333; line-height: 1.15; max-width: 84px; }
-.hobbies-yr { font-size: 11px; color: #8a8a8a; margin-top: -4px; }
+.hobbies-yr { font-size: 11px; color: #6b6b6b; margin-top: -4px; }
 
 /* icon tiles */
 .hobbies-ico {
@@ -131,13 +138,13 @@
 .hobbies-detail h2 { font-size: 2rem; font-weight: 400; color: #333; margin: 18px 0 4px; padding-top: 0; }
 .hobbies-when {
   font-size: 15px;
-  color: #999;
+  color: #767676;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   margin: 0 0 14px;
 }
-.hobbies-when--now { color: #13945f; }
+.hobbies-when--now { color: #0f7a4f; }
 .hobbies-when--now::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #19be7f; }
 .hobbies-detail p { font-size: 17px; max-width: 34ch; margin: 0 auto 22px; }
 .hobbies-btn {
@@ -161,7 +168,7 @@
   border-radius: 50px;
   font-weight: bold;
 }
-.hobbies-hint { font-size: 14px; color: #aaa; margin-top: 22px; }
+.hobbies-hint { font-size: 14px; color: #767676; margin-top: 22px; }
 
 /* With JS, show one card at a time. Without JS, every card stays visible. */
 .hobbies.js .hobbies-detail { display: none; }
