@@ -176,3 +176,12 @@
   .hobbies-app .hobbies-ico { width: 58px; height: 58px; }
   .hobbies-grid { gap: 16px 2px; }
 }
+
+/* Header: never wrap the name or subtitle. The header box is absolutely
+   positioned and shrinks to fit, so give it the full width and scale the
+   subtitle down on small screens instead of wrapping. */
+.header { width: 92vw; }
+.header .site-title, .header .site-description { white-space: nowrap; }
+@media (max-width: 767px) {
+  .header .site-description { font-size: min(20px, 5.5vw); }
+}
