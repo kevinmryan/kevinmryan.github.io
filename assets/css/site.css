@@ -14,6 +14,8 @@
   height: 60px;
   object-fit: contain;
 }
+/* Wordmark logos (e.g. Phaser) get extra width so the text stays readable */
+.tech-icons img.tech-icon--wide { width: 100px; }
 
 /* ---------- My Hobbies: "home screen" ----------
    Projects live in _data/projects.yml. Past projects sit on the home screen,
