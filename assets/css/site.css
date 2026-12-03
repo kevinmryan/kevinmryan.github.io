@@ -135,6 +135,26 @@
 .hobbies-details { text-align: center; padding: 10px; }
 .hobbies-detail .hobbies-ico { width: 96px; height: 96px; margin: 0 auto; box-shadow: 0 4px 14px rgba(0, 0, 0, .08); }
 .hobbies-logo { display: block; max-width: 80%; height: 96px; object-fit: contain; margin: 0 auto; }
+/* The big icon/logo in the card is also a link ("tap the app to open it") */
+.hobbies-hero { display: inline-block; vertical-align: top; max-width: 80%; }
+.hobbies-hero .hobbies-logo { max-width: 100%; }
+a.hobbies-hero { transition: transform .2s ease; }
+a.hobbies-hero:focus-visible { transform: translateY(-3px) scale(1.04); outline: 3px solid #333; outline-offset: 4px; border-radius: 26px; }
+/* Hover lift only on devices that can really hover (it would stick after a tap) */
+@media (hover: hover) {
+  a.hobbies-hero:hover { transform: translateY(-3px) scale(1.04); }
+}
+/* "App launch": a quick zoom when the icon is clicked (starts from the
+   current/hover transform, so no snap) */
+@keyframes hobbies-launch {
+  45%  { transform: scale(1.3); opacity: .5; }
+  100% { transform: scale(1);   opacity: 1; }
+}
+a.hobbies-hero.is-launching { animation: hobbies-launch .45s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  a.hobbies-hero, a.hobbies-hero:hover, a.hobbies-hero:focus-visible { transition: none; transform: none; }
+  a.hobbies-hero.is-launching { animation: none; }
+}
 .hobbies-detail h2 { font-size: 2rem; font-weight: 400; color: #333; margin: 18px 0 4px; padding-top: 0; }
 .hobbies-when {
   font-size: 15px;
@@ -168,7 +188,15 @@
   border-radius: 50px;
   font-weight: bold;
 }
-.hobbies-hint { font-size: 14px; color: #767676; margin-top: 22px; }
+.hobbies-hint { font-size: 14px; color: #767676; margin-top: 14px; text-align: center; }
+
+/* Touch screens (no hover): the big icon is the way in, so hide the
+   buttons and put a small "Tap to open" caption under the icon instead */
+.hobbies-tap { display: none; font-size: 14px; color: #767676; margin-top: 8px; }
+@media (hover: none) {
+  .hobbies-detail .hobbies-btn { display: none; }
+  .hobbies-tap { display: block; }
+}
 
 /* With JS, show one card at a time. Without JS, every card stays visible. */
 .hobbies.js .hobbies-detail { display: none; }
@@ -178,7 +206,8 @@
 
 @media (max-width: 820px) {
   .hobbies { grid-template-columns: 1fr; gap: 28px; justify-items: center; }
-  .hobbies-screen { width: 100%; max-width: 420px; box-sizing: border-box; }
+  .hobbies-phone { width: 100%; max-width: 420px; }
+  .hobbies-screen { width: 100%; box-sizing: border-box; }
 }
 @media (max-width: 400px) {
   .hobbies-screen { padding: 14px 10px; border-radius: 28px; }

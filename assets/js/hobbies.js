@@ -19,6 +19,17 @@
     cards.forEach(function (c) { c.classList.toggle('is-active', c.id === 'hobby-' + key); });
   }
 
+  // Clicking the big icon in a card opens the project (normal link, new tab)
+  // and plays a quick "app launch" zoom on this page.
+  root.querySelectorAll('a.hobbies-hero').forEach(function (h) {
+    h.addEventListener('click', function () {
+      h.classList.remove('is-launching');
+      void h.offsetWidth; // restart the animation if clicked twice
+      h.classList.add('is-launching');
+    });
+    h.addEventListener('animationend', function () { h.classList.remove('is-launching'); });
+  });
+
   apps.forEach(function (a) {
     a.addEventListener('click', function () {
       show(a.dataset.key);

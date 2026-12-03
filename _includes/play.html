@@ -8,40 +8,43 @@
 {% assign first_key = now_projects.first.key %}
 
 <div class="hobbies" id="hobbies">
-  <div class="hobbies-screen" role="group" aria-label="My projects">
-    <div class="hobbies-status" aria-hidden="true"><span class="hobbies-clock">9:41</span><span class="hobbies-sys"><svg viewBox="0 0 17 11"><rect x="0" y="7.5" width="3" height="3.5" rx=".8"/><rect x="4.6" y="5" width="3" height="6" rx=".8"/><rect x="9.2" y="2.5" width="3" height="8.5" rx=".8"/><rect x="13.8" y="0" width="3" height="11" rx=".8"/></svg><svg viewBox="0 0 15 11"><path d="M7.5 10.8 5.3 8.5a3.1 3.1 0 0 1 4.4 0z"/><path d="M3.2 6.4a6.1 6.1 0 0 1 8.6 0l-1.2 1.2a4.4 4.4 0 0 0-6.2 0z"/><path d="M1.1 4.3a9 9 0 0 1 12.8 0l-1.2 1.2a7.3 7.3 0 0 0-10.4 0z"/></svg><svg viewBox="0 0 25 11"><rect x=".5" y=".5" width="21" height="10" rx="2.8" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="15" height="7" rx="1.6"/><path d="M23 3.8v3.4a1.8 1.8 0 0 0 0-3.4z" fill-opacity=".4"/></svg></span></div>
+  <div class="hobbies-phone">
+    <div class="hobbies-screen" role="group" aria-label="My projects">
+      <div class="hobbies-status" aria-hidden="true"><span class="hobbies-clock">9:41</span><span class="hobbies-sys"><svg viewBox="0 0 17 11"><rect x="0" y="7.5" width="3" height="3.5" rx=".8"/><rect x="4.6" y="5" width="3" height="6" rx=".8"/><rect x="9.2" y="2.5" width="3" height="8.5" rx=".8"/><rect x="13.8" y="0" width="3" height="11" rx=".8"/></svg><svg viewBox="0 0 15 11"><path d="M7.5 10.8 5.3 8.5a3.1 3.1 0 0 1 4.4 0z"/><path d="M3.2 6.4a6.1 6.1 0 0 1 8.6 0l-1.2 1.2a4.4 4.4 0 0 0-6.2 0z"/><path d="M1.1 4.3a9 9 0 0 1 12.8 0l-1.2 1.2a7.3 7.3 0 0 0-10.4 0z"/></svg><svg viewBox="0 0 25 11"><rect x=".5" y=".5" width="21" height="10" rx="2.8" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="15" height="7" rx="1.6"/><path d="M23 3.8v3.4a1.8 1.8 0 0 0 0-3.4z" fill-opacity=".4"/></svg></span></div>
 
-    <div class="hobbies-grid">
-      {% for p in past_projects %}
-      <button type="button" class="hobbies-app" data-key="{{ p.key }}" aria-controls="hobby-{{ p.key }}" aria-pressed="false">
-        <span class="hobbies-ico hobbies-ico--{{ p.fit }}"{% if p.bg %} style="background:{{ p.bg }}"{% endif %}><img src="{{ p.icon | prepend: site.baseurl }}" alt=""></span>
-        <span class="hobbies-name">{{ p.label | default: p.name }}</span>
-        <span class="hobbies-yr">{{ p.short }}</span>
-      </button>
-      {% endfor %}
-    </div>
+      <div class="hobbies-grid">
+        {% for p in past_projects %}
+        <button type="button" class="hobbies-app" data-key="{{ p.key }}" aria-controls="hobby-{{ p.key }}" aria-pressed="false">
+          <span class="hobbies-ico hobbies-ico--{{ p.fit }}"{% if p.bg %} style="background:{{ p.bg }}"{% endif %}><img src="{{ p.icon | prepend: site.baseurl }}" alt=""></span>
+          <span class="hobbies-name">{{ p.label | default: p.name }}</span>
+          <span class="hobbies-yr">{{ p.short }}</span>
+        </button>
+        {% endfor %}
+      </div>
 
-    <div class="hobbies-dock-label">&#9679; Right now</div>
-    <div class="hobbies-dock">
-      {% for p in now_projects %}
-      <button type="button" class="hobbies-app hobbies-app--now" data-key="{{ p.key }}" aria-controls="hobby-{{ p.key }}" aria-pressed="{% if p.key == first_key %}true{% else %}false{% endif %}">
-        <span class="hobbies-ico hobbies-ico--{{ p.fit }}"{% if p.bg %} style="background:{{ p.bg }}"{% endif %}><img src="{{ p.icon | prepend: site.baseurl }}" alt=""></span>
-        <span class="hobbies-name">{{ p.label | default: p.name }}</span>
-      </button>
-      {% endfor %}
+      <div class="hobbies-dock-label">&#9679; Right now</div>
+      <div class="hobbies-dock">
+        {% for p in now_projects %}
+        <button type="button" class="hobbies-app hobbies-app--now" data-key="{{ p.key }}" aria-controls="hobby-{{ p.key }}" aria-pressed="{% if p.key == first_key %}true{% else %}false{% endif %}">
+          <span class="hobbies-ico hobbies-ico--{{ p.fit }}"{% if p.bg %} style="background:{{ p.bg }}"{% endif %}><img src="{{ p.icon | prepend: site.baseurl }}" alt=""></span>
+          <span class="hobbies-name">{{ p.label | default: p.name }}</span>
+        </button>
+        {% endfor %}
+      </div>
     </div>
+    <div class="hobbies-hint">Pick an app to see more</div>
   </div>
 
   <div class="hobbies-details" aria-live="polite">
     {% for p in site.data.projects %}
     <div class="hobbies-detail{% if p.key == first_key %} is-active{% endif %}" id="hobby-{{ p.key }}">
-      {% if p.logo %}<img class="hobbies-logo" src="{{ p.logo | prepend: site.baseurl }}" alt="{{ p.name }} logo">{% else %}<span class="hobbies-ico hobbies-ico--{{ p.fit }}"{% if p.bg %} style="background:{{ p.bg }}"{% endif %}><img src="{{ p.icon | prepend: site.baseurl }}" alt="{{ p.name }} logo"></span>{% endif %}
+      {% capture hero %}{% if p.logo %}<img class="hobbies-logo" src="{{ p.logo | prepend: site.baseurl }}" alt="{{ p.name }} logo">{% else %}<span class="hobbies-ico hobbies-ico--{{ p.fit }}"{% if p.bg %} style="background:{{ p.bg }}"{% endif %}><img src="{{ p.icon | prepend: site.baseurl }}" alt="{{ p.name }} logo"></span>{% endif %}{% endcapture %}
+      {% if p.url %}<a class="hobbies-hero" href="{{ p.url }}" target="_blank" rel="noopener" aria-label="Open {{ p.name }} (new tab)">{{ hero }}</a><div class="hobbies-tap" aria-hidden="true">Tap to open</div>{% else %}<span class="hobbies-hero">{{ hero }}</span>{% endif %}
       <h2>{{ p.name }}</h2>
       {% if p.when %}<div class="hobbies-when">{{ p.when }}</div>{% elsif p.status == 'now' %}<div class="hobbies-when hobbies-when--now">Right now</div>{% endif %}
       <p>{{ p.blurb }}</p>
-      {% if p.url %}<a class="hobbies-btn" href="{{ p.url }}"{% if p.brand %} style="--brand:{{ p.brand }}"{% endif %} target="_blank" rel="noopener">{{ p.cta | default: "Visit" }}</a>{% endif %}
+      {% if p.url %}<a class="hobbies-btn" href="{{ p.url }}"{% if p.brand %} style="--brand:{{ p.brand }}"{% endif %} target="_blank" rel="noopener">{{ p.cta | default: "Visit" }}<span class="sr-only"> (new tab)</span></a>{% endif %}
     </div>
     {% endfor %}
-    <div class="hobbies-hint">Pick an app to open it up.</div>
   </div>
 </div>

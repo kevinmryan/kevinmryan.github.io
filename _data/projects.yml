@@ -71,6 +71,5 @@
   cta: Visit the studio
   icon: /assets/img/projects/melon.png
   brand: "#26BD7B"        # melon green
-  logo: /assets/img/melonheaderimage.png
   fit: inset
   bg: "#dcf5ea"
