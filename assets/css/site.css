@@ -23,9 +23,10 @@
   .tech-icons img { width: 44px; height: 44px; }
   .tech-icons img.tech-icon--wide { width: 76px; }
 }
-/* Phones: the three cards stack, so trim the desktop spacing between them */
+/* Phones: the cards stack, so trim the desktop spacing between them */
 @media (max-width: 767px) {
-  #expertise .tech h2 { padding-top: 0; margin-top: 18px; }
+  #expertise .tech h2,
+  #career .tech h2 { padding-top: 0; margin-top: 18px; }
   #expertise .tech-icons { margin: 22px 0 20px; }
 }
 
