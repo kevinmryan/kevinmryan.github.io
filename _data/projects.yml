@@ -40,7 +40,7 @@
   label: Einstein
   status: now
   blurb: "A math rabbit hole: hunting for “einstein” tiles, single shapes that cover the plane but never repeat. Still digging."
-  url: https://leftnull.space
+  url: https://leftnull.space/einstein/
   cta: Take a peek
   icon: /assets/img/projects/einstein.svg
   brand: "#C5B4F0"        # hat-tile lavender (lighter so dark text stays readable)
